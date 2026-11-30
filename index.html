@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<!DOCTYPE html>
+
+<html class="scroll-smooth dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Jia Mathur | Robotics Engineering Portfolio</title>
+<!-- Load Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Load Google Fonts: Inter & JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Configure Tailwind Dark Theme -->
+<script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0B0F17',
+            carddark: '#111827',
+            borderdark: '#1F2937',
+            offwhite: '#F9FAFB',
+            coolgray: '#9CA3AF',
+            skyaccent: '#38BDF8',
+            blueaccent: '#60A5FA',
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    /* Subtle dark engineering grid background */
+    .bg-engineering-grid {
+      background-image: 
+        linear-gradient(to right, rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    /* Highlight editable regions when edit mode is active */
+    body.edit-mode [data-editable="true"] {
+      outline: 1.5px dashed rgba(56, 189, 248, 0.65);
+      outline-offset: 4px;
+      border-radius: 6px;
+      transition: outline-color 0.2s ease, background-color 0.2s ease;
+    }
+    body.edit-mode [data-editable="true"]:hover,
+    body.edit-mode [data-editable="true"]:focus {
+      outline: 2px solid #38BDF8;
+      background-color: rgba(56, 189, 248, 0.08);
+    }
+
+    /* Subtle dark scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0F17;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1F2937;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #374151;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono, monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-6{bottom:1.5rem}.left-0{left:0px}.left-1\/2{left:50%}.right-5{right:1.25rem}.right-6{right:1.5rem}.top-0{top:0px}.top-1\.5{top:0.375rem}.top-5{top:1.25rem}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-10{margin-bottom:2.5rem}.mb-2{margin-bottom:0.5rem}.mb-2\.5{margin-bottom:0.625rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-auto{margin-left:auto}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-14{margin-top:3.5rem}.mt-2{margin-top:0.5rem}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-16{height:4rem}.h-2{height:0.5rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-9{height:2.25rem}.max-h-\[90vh\]{max-height:90vh}.min-h-screen{min-height:100vh}.w-2{width:0.5rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[92\%\]{width:92%}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-5xl{max-width:64rem}.max-w-xl{max-width:36rem}.shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-4{--tw-translate-y:1rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-12{gap:3rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-7{gap:1.75rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.overflow-y-auto{overflow-y:auto}.scroll-smooth{scroll-behavior:smooth}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-blueaccent\/25{border-color:rgb(96 165 250 / 0.25)}.border-borderdark{--tw-border-opacity:1;border-color:rgb(31 41 55 / var(--tw-border-opacity, 1))}.border-gray-600{--tw-border-opacity:1;border-color:rgb(75 85 99 / var(--tw-border-opacity, 1))}.border-skyaccent{--tw-border-opacity:1;border-color:rgb(56 189 248 / var(--tw-border-opacity, 1))}.border-skyaccent\/25{border-color:rgb(56 189 248 / 0.25)}.border-skyaccent\/30{border-color:rgb(56 189 248 / 0.3)}.border-skyaccent\/40{border-color:rgb(56 189 248 / 0.4)}.bg-blueaccent\/10{background-color:rgb(96 165 250 / 0.1)}.bg-carddark{--tw-bg-opacity:1;background-color:rgb(17 24 39 / var(--tw-bg-opacity, 1))}.bg-carddark\/30{background-color:rgb(17 24 39 / 0.3)}.bg-carddark\/95{background-color:rgb(17 24 39 / 0.95)}.bg-gray-400{--tw-bg-opacity:1;background-color:rgb(156 163 175 / var(--tw-bg-opacity, 1))}.bg-obsidian{--tw-bg-opacity:1;background-color:rgb(11 15 23 / var(--tw-bg-opacity, 1))}.bg-obsidian\/80{background-color:rgb(11 15 23 / 0.8)}.bg-obsidian\/85{background-color:rgb(11 15 23 / 0.85)}.bg-skyaccent{--tw-bg-opacity:1;background-color:rgb(56 189 248 / var(--tw-bg-opacity, 1))}.bg-skyaccent\/10{background-color:rgb(56 189 248 / 0.1)}.bg-skyaccent\/15{background-color:rgb(56 189 248 / 0.15)}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pb-16{padding-bottom:4rem}.pl-9{padding-left:2.25rem}.pt-14{padding-top:3.5rem}.pt-2{padding-top:0.5rem}.pt-5{padding-top:1.25rem}.pt-8{padding-top:2rem}.text-center{text-align:center}.font-mono{font-family:JetBrains Mono, monospace}.font-sans{font-family:Inter, sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-blueaccent{--tw-text-opacity:1;color:rgb(96 165 250 / var(--tw-text-opacity, 1))}.text-coolgray{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.text-obsidian{--tw-text-opacity:1;color:rgb(11 15 23 / var(--tw-text-opacity, 1))}.text-offwhite{--tw-text-opacity:1;color:rgb(249 250 251 / var(--tw-text-opacity, 1))}.text-skyaccent{--tw-text-opacity:1;color:rgb(56 189 248 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.duration-300{transition-duration:300ms}.selection\:bg-skyaccent\/20 *::selection{background-color:rgb(56 189 248 / 0.2)}.selection\:text-skyaccent *::selection{--tw-text-opacity:1;color:rgb(56 189 248 / var(--tw-text-opacity, 1))}.selection\:bg-skyaccent\/20::selection{background-color:rgb(56 189 248 / 0.2)}.selection\:text-skyaccent::selection{--tw-text-opacity:1;color:rgb(56 189 248 / var(--tw-text-opacity, 1))}.before\:absolute::before{content:var(--tw-content);position:absolute}.before\:bottom-2::before{content:var(--tw-content);bottom:0.5rem}.before\:left-\[11px\]::before{content:var(--tw-content);left:11px}.before\:top-2::before{content:var(--tw-content);top:0.5rem}.before\:w-px::before{content:var(--tw-content);width:1px}.before\:bg-borderdark::before{content:var(--tw-content);--tw-bg-opacity:1;background-color:rgb(31 41 55 / var(--tw-bg-opacity, 1))}.hover\:border-gray-600:hover{--tw-border-opacity:1;border-color:rgb(75 85 99 / var(--tw-border-opacity, 1))}.hover\:border-skyaccent:hover{--tw-border-opacity:1;border-color:rgb(56 189 248 / var(--tw-border-opacity, 1))}.hover\:border-skyaccent\/40:hover{border-color:rgb(56 189 248 / 0.4)}.hover\:bg-gray-800:hover{--tw-bg-opacity:1;background-color:rgb(31 41 55 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-300:hover{--tw-bg-opacity:1;background-color:rgb(125 211 252 / var(--tw-bg-opacity, 1))}.hover\:bg-skyaccent:hover{--tw-bg-opacity:1;background-color:rgb(56 189 248 / var(--tw-bg-opacity, 1))}.hover\:text-obsidian:hover{--tw-text-opacity:1;color:rgb(11 15 23 / var(--tw-text-opacity, 1))}.hover\:text-offwhite:hover{--tw-text-opacity:1;color:rgb(249 250 251 / var(--tw-text-opacity, 1))}.hover\:text-skyaccent:hover{--tw-text-opacity:1;color:rgb(56 189 248 / var(--tw-text-opacity, 1))}.hover\:shadow-lg:hover{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:shadow-skyaccent\/5:hover{--tw-shadow-color:rgb(56 189 248 / 0.05);--tw-shadow:var(--tw-shadow-colored)}.group:hover .group-hover\:bg-skyaccent\/25{background-color:rgb(56 189 248 / 0.25)}.group:hover .group-hover\:text-skyaccent{--tw-text-opacity:1;color:rgb(56 189 248 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:flex-row{flex-direction:row}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-24{padding-top:6rem;padding-bottom:6rem}.sm\:pb-24{padding-bottom:6rem}.sm\:pt-20{padding-top:5rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width: 768px){.md\:flex{display:flex}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-end{align-items:flex-end}}@media (min-width: 1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:px-8{padding-left:2rem;padding-right:2rem}.lg\:text-6xl{font-size:3.75rem;line-height:1}}</style><meta content="Jia Mathur — Robotics Engineering student, hardware builder, and FRC robotics leader. Explore projects in robotics, embedded systems, and medical technology." name="description"/><link href="https://jiamathur.com/" rel="canonical"/><meta content="Jia Mathur | Robotics Engineering Portfolio" property="og:title"/><meta content="Robotics engineering, embedded systems, controls, and electromechanical prototyping." property="og:description"/></head>
+<body class="bg-obsidian text-offwhite font-sans antialiased selection:bg-skyaccent/20 selection:text-skyaccent bg-engineering-grid min-h-screen flex flex-col">
+<!-- Toast Notification Banner (Replaces alert()) -->
+<div class="fixed bottom-6 right-6 z-50 transform transition-all duration-300 translate-y-4 opacity-0 hidden" id="toast">
+<div class="bg-carddark text-offwhite px-4 py-3 rounded-xl shadow-2xl border border-borderdark flex items-center gap-3 text-sm">
+<span class="text-skyaccent">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</span>
+<span id="toast-message">Customize Copy enabled: click any highlighted text to edit</span>
+</div>
+</div>
+<!-- Edit Mode Floating Action Bar (Visible only when Customize Copy is enabled) -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 bg-carddark/95 backdrop-blur-md border border-skyaccent/40 px-4 py-3 rounded-2xl shadow-2xl flex flex-wrap items-center justify-center gap-3 w-[92%] max-w-2xl hidden" id="edit-toolbar">
+<div class="flex items-center gap-2 text-skyaccent text-xs sm:text-sm font-medium">
+<span class="w-2 h-2 rounded-full bg-skyaccent"></span>
+<span>Customize Copy Active: Click any text to edit</span>
+</div>
+<div class="flex items-center gap-2 ml-auto">
+<button class="px-3 py-1.5 rounded-lg bg-obsidian hover:bg-gray-800 text-offwhite text-xs font-medium border border-borderdark transition cursor-pointer" onclick="copyUpdatedHTML()">
+        Copy HTML
+      </button>
+<button class="px-3 py-1.5 rounded-lg bg-skyaccent hover:bg-sky-300 text-obsidian text-xs font-semibold transition cursor-pointer" onclick="downloadUpdatedHTML()">
+        Download File
+      </button>
+</div>
+</div>
+<!-- Navigation Header -->
+<header class="sticky top-0 z-30 backdrop-blur-md bg-obsidian/85 border-b border-borderdark">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+<!-- Brand / Monogram -->
+<a class="flex items-center gap-2.5 group" href="#">
+<div class="w-8 h-8 rounded-lg bg-skyaccent/15 border border-skyaccent/30 text-skyaccent flex items-center justify-center font-mono text-xs font-semibold tracking-tight group-hover:bg-skyaccent/25 transition">
+          JM
+        </div>
+<span class="font-semibold text-offwhite tracking-tight text-sm sm:text-base">Jia Mathur</span>
+</a>
+<!-- Desktop Navigation Links -->
+<nav class="hidden md:flex items-center gap-7 text-sm text-coolgray">
+<a class="hover:text-skyaccent transition font-medium" href="#projects">Projects</a>
+<a class="hover:text-skyaccent transition font-medium" href="#skills">Technical Skills</a>
+<a class="hover:text-skyaccent transition font-medium" href="#education">Education &amp; Leadership</a>
+<a class="hover:text-skyaccent transition font-medium" href="#contact">Contact</a>
+</nav>
+<!-- Right Actions: Customize Copy & LinkedIn -->
+<div class="flex items-center gap-2.5">
+<button class="px-3 py-2 rounded-xl text-xs font-medium bg-carddark hover:bg-gray-800 text-coolgray hover:text-offwhite border border-borderdark transition cursor-pointer" id="edit-toggle-btn" onclick="toggleEditMode()">
+<span id="edit-btn-label">Customize Copy</span>
+</button>
+<a class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-skyaccent hover:bg-sky-300 text-obsidian transition inline-flex items-center gap-1.5 shadow-sm" href="https://www.linkedin.com/in/jiamathur03/" rel="noopener noreferrer" target="_blank">
+<span>LinkedIn</span>
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</a>
+</div>
+</div>
+</header>
+<main class="flex-grow">
+<!-- 1. HERO SECTION -->
+<section class="pt-14 pb-16 sm:pt-20 sm:pb-24">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="max-w-3xl">
+<!-- Clean Uppercase Mono Eyebrow (No dot badge) -->
+<p class="font-mono text-xs uppercase tracking-widest text-skyaccent font-medium mb-3" data-editable="true">
+            Robotics Engineering • Class of 2030
+          </p>
+<!-- Name -->
+<h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-offwhite mb-4" data-editable="true">
+            Jia Mathur
+          </h1>
+<!-- Headline -->
+<p class="text-lg sm:text-xl font-medium text-blueaccent mb-5 leading-snug" data-editable="true">
+            B.S. Robotics Engineering Student at Worcester Polytechnic Institute | Embedded Systems, Controls &amp; Electromechanical Prototyping
+          </p>
+<!-- Bio Summary -->
+<p class="text-base sm:text-lg text-coolgray leading-relaxed mb-8 max-w-2xl" data-editable="true">
+            First-year Robotics Engineering undergraduate focused on sensor integration, circuit prototyping, control architectures, and CAD-to-hardware builds. Co-inventor of U.S. Patent 11,965,874 B2 and former Controls Lead, Engineering Manager, and 2026 Drive Coach for FRC Team 4561 (TerrorBytes).
+          </p>
+<!-- Action Links Row -->
+<div class="flex flex-wrap items-center gap-3">
+<a class="px-5 py-3 rounded-xl bg-skyaccent hover:bg-sky-300 text-obsidian font-semibold text-sm transition shadow-sm" href="#projects">
+              View Projects
+            </a>
+<a class="px-5 py-3 rounded-xl bg-carddark hover:bg-gray-800 text-offwhite font-medium text-sm border border-borderdark transition" href="#education">
+              Education &amp; Experience
+            </a>
+<button class="px-4 py-3 rounded-xl bg-carddark hover:bg-gray-800 text-offwhite text-sm border border-borderdark transition inline-flex items-center gap-2 cursor-pointer" onclick="copyEmail()" title="Click to copy email">
+<svg class="w-4 h-4 text-skyaccent" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span data-editable="true">jiamathur03@gmail.com</span>
+</button>
+</div>
+</div>
+<!-- Open Typographic Highlights Strip -->
+<div class="mt-14 pt-8 border-t border-borderdark grid grid-cols-2 md:grid-cols-4 gap-6">
+<div>
+<div class="font-mono text-[11px] uppercase tracking-wider text-coolgray mb-1">Issued Patent</div>
+<div class="text-base font-semibold text-skyaccent" data-editable="true">U.S. 11,965,874 B2</div>
+<div class="text-xs text-coolgray mt-0.5" data-editable="true">Autonomous Medical Drone</div>
+</div>
+<div>
+<div class="font-mono text-[11px] uppercase tracking-wider text-coolgray mb-1">FRC Team 4561</div>
+<div class="text-base font-semibold text-offwhite" data-editable="true">2026 NC State Champion</div>
+<div class="text-xs text-coolgray mt-0.5" data-editable="true">Controls Lead &amp; Engineering Manager</div>
+</div>
+<div>
+<div class="font-mono text-[11px] uppercase tracking-wider text-coolgray mb-1">University</div>
+<div class="text-base font-semibold text-offwhite" data-editable="true">WPI • Class of 2030</div>
+<div class="text-xs text-coolgray mt-0.5" data-editable="true">B.S. Robotics Engineering</div>
+</div>
+<div>
+<div class="font-mono text-[11px] uppercase tracking-wider text-coolgray mb-1">Focus Areas</div>
+<div class="text-base font-semibold text-blueaccent" data-editable="true">Controls, Sensors &amp; CAD</div>
+<div class="text-xs text-coolgray mt-0.5" data-editable="true">End-to-end hardware builds</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. FEATURED ENGINEERING PROJECTS -->
+<section class="py-16 sm:py-24 border-t border-borderdark" id="projects">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+<!-- Section Header & Category Filter Pills -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+<div>
+<span class="font-mono text-xs uppercase tracking-widest text-skyaccent font-medium">Selected Builds &amp; Research</span>
+<h2 class="text-2xl sm:text-3xl font-bold text-offwhite mt-1">Projects</h2>
+</div>
+<!-- Filter Tabs -->
+<div aria-label="Filter projects by category" class="flex flex-wrap gap-2" id="filter-tabs" role="tablist">
+<button class="filter-btn active px-3.5 py-2 rounded-xl text-xs font-semibold bg-skyaccent text-obsidian transition cursor-pointer" data-filter="all">
+              All
+            </button>
+<button class="filter-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-carddark text-coolgray border border-borderdark hover:text-offwhite hover:border-gray-600 transition cursor-pointer" data-filter="robotics">
+              Robotics &amp; Autonomous
+            </button>
+<button class="filter-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-carddark text-coolgray border border-borderdark hover:text-offwhite hover:border-gray-600 transition cursor-pointer" data-filter="embedded">
+              Hardware &amp; IoT
+            </button>
+<button class="filter-btn px-3.5 py-2 rounded-xl text-xs font-medium bg-carddark text-coolgray border border-borderdark hover:text-offwhite hover:border-gray-600 transition cursor-pointer" data-filter="medtech">
+              Wearables &amp; MedTech
+            </button>
+</div>
+</div>
+<!-- 4 Core Projects Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projects-grid">
+<!-- Project 1: Autonomous Medical Transport Drone -->
+<article class="project-card group rounded-2xl bg-carddark border border-borderdark hover:border-skyaccent/40 hover:shadow-lg hover:shadow-skyaccent/5 p-6 sm:p-7 transition-all duration-200 flex flex-col justify-between" data-category="robotics medtech">
+<div>
+<div class="flex items-start justify-between gap-4 mb-4">
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2.5 py-1 rounded-lg bg-skyaccent/10 text-skyaccent border border-skyaccent/25 font-mono text-xs font-medium">
+                    U.S. Patent 11,965,874 B2
+                  </span>
+<span class="px-2.5 py-1 rounded-lg bg-obsidian text-coolgray border border-borderdark font-mono text-xs">
+                    Autonomous UAV
+                  </span>
+</div>
+<div class="w-9 h-9 rounded-xl bg-obsidian border border-borderdark flex items-center justify-center text-skyaccent shrink-0">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"></path></svg>
+</div>
+</div>
+<h3 class="text-xl font-semibold text-offwhite group-hover:text-skyaccent transition mb-2.5" data-editable="true">
+                Autonomous Medical Transport Drone
+              </h3>
+<p class="text-sm text-coolgray leading-relaxed mb-5" data-editable="true">
+                Co-invented an autonomous UAV equipped with an integrated onboard centrifuge to separate blood samples in transit, reducing diagnostic turnaround time for remote medical transport.
+              </p>
+</div>
+<div>
+<div class="flex flex-wrap gap-1.5 mb-5">
+<span class="px-2.5 py-1 rounded-md bg-obsidian text-coolgray border border-borderdark font-mono text-xs">Autonomous Navigation</span>
+<span class="px-2.5 py-1 rounded-md bg-obsidian text-coolgray border border-borderdark font-mono text-xs">Onboard Centrifuge</span>
+<span class="px-2.5 py-1 rounded-md bg-obsidian text-coolgray border border-borderdark font-mono text-xs">CAD Prototyping</span>
+</div>
+<button class="w-full py-2.5 px-4 rounded-xl bg-obsidian hover:bg-skyaccent hover:text-obsidian border border-borderdark hover:border-skyaccent text-skyaccent text-xs font-semibold transition flex items-center justify-center gap-2 cursor-pointer" onclick="openProjectModal('drone')">
+<span>View Details</span>
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+</article>
+<!-- Project 2: FRC Team 4561 — TerrorBytes -->
+<article class="project-card group rounded-2xl bg-carddark border border-borderdark hover:border-skyaccent/40 hover:shadow-lg hover:shadow-skyaccent/5 p-6 sm:p-7 transition-all duration-200 flex flex-col justify-between" data-category="robotics embedded">
+<div>
+<div class="flex items-start justify-between gap-4 mb-4">
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2.5 py-1 rounded-lg bg-blueaccent/10 text-blueaccent border border-blueaccent/25 font-mono text-xs font-medium">
+                    2026 NC State Champion
+                  </span>
+<span class="px-2.5 py-1 rounded-lg bg-obsidian text-coolgray border border-borderdark font-mono text-xs">
+                    Controls Lead &amp; Eng. Manager
+                  </span>
+</div>
+<div class="w-9 h-9 rounded-xl bg-obsidian border border-borderdark flex items-center justify-center text-blueaccent shrink-0">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"></path></svg>
+</div>
+</div>
+<h3 class="text-xl font-semibold text-offwhite group-hover:text-skyaccent transition mb-2.5" data-editable="true">
+                FRC Team 4561 — TerrorBytes
+              </h3>
+<p class="text-sm text-coolgray leading-relaxed mb-5" data-editable="true">
+                Led control systems and electrical integration, subsystem coordination, diagnostics, and match strategy as Controls Lead, Engineering Manager, and 2026 Drive Coach; won the 2026 FIRST North Carolina State Championship and competed at the 2026 FIRST World Championship in Houston.
+              </p>
+</div>
+<div>
+<div class="flex flex-wrap gap-1.5 mb-5">
+<span class="px-2.5 py-1 rounded-md bg-obsidian text-coolgray border border-borderdark font-mono text-xs">Control Systems &amp; Wiring</span>
+<span class="px-2.5 py-1 rounded-md bg-obsidian text-coolgray border border-borderdark font-mono text-xs">CAN Diagnostics</span>
+<span class="px-2.5 py-1 rounded-md bg-obsidian text-coolgray border border-borderdark font-mono text-xs">Match Strategy</span>
+</div>
+<button class="w-full py-2.5 px-4 rounded-xl bg-obsidian hover:bg-skyaccent hover:text-obsidian border border-borderdark hover:border-skyaccent text-skyaccent text-xs font-semibold transition flex items-center justify-center gap-2 cursor-pointer" onclick="openProjectModal('frc')">
+<span>View Details</span>
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+</article>
+<!-- Project 3: Coffee Cloud (No Sam IT Solutions badge/mention above it) -->
+<article class="project-card group rounded-2xl bg-carddark border border-borderdark hover:border-skyaccent/40 hover:shadow-lg hover:shadow-skyaccent/5 p-6 sm:p-7 transition-all duration-200 flex flex-col justify-between" data-category="embedded">
+<div>
+<div class="flex items-start justify-between gap-4 mb-4">
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2.5 py-1 rounded-lg bg-skyaccent/10 text-skyaccent border border-skyaccent/25 font-mono text-xs font-medium">
+                    IoT Hardware &amp; Web
+                  </span>
+</div>
+<div class="w-9 h-9 rounded-xl bg-obsidian border border-borderdark flex items-center justify-center text-skyaccent shrink-0">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"></path></svg>
+</div>
+</div>
+<h3 class="text-xl font-semibold text-offwhite group-hover:text-skyaccent transition mb-2.5" data-editable="true">
+                Coffee Cloud
+              </h3>
+<p class="text-sm text-coolgray leading-relaxed mb-5" data-editable="true">
+                Built an Arduino and force-sensitive resistor (FSR) weight-sensing system with a real-time web notification dashboard deployed on Vercel to monitor coffee dispenser levels.
+              </p>
+</div>
+<div>
+<div class="flex flex-wrap gap-1.5 mb-5">
+<span class="px-2.5 py-1 rounded-md bg-obsidian text-coolgray border border-borderdark font-mono text-xs">Arduino Nano 33 IoT</span>
+<span class="px-2.5 py-1 rounded-md bg-obsidian text-coolgray border border-borderdark font-mono text-xs">FSRs &amp; Op-Amps</span>
+<span class="px-2.5 py-1 rounded-md bg-obsidian text-coolgray border border-borderdark font-mono text-xs">Vercel Dashboard</span>
+</div>
+<button class="w-full py-2.5 px-4 rounded-xl bg-obsidian hover:bg-skyaccent hover:text-obsidian border border-borderdark hover:border-skyaccent text-skyaccent text-xs font-semibold transition flex items-center justify-center gap-2 cursor-pointer" onclick="openProjectModal('coffee')">
+<span>View Details</span>
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+</article>
+<!-- Project 4: ApneCare -->
+<article class="project-card group rounded-2xl bg-carddark border border-borderdark hover:border-skyaccent/40 hover:shadow-lg hover:shadow-skyaccent/5 p-6 sm:p-7 transition-all duration-200 flex flex-col justify-between" data-category="medtech embedded">
+<div>
+<div class="flex items-start justify-between gap-4 mb-4">
+<div class="flex flex-wrap items-center gap-2">
+<span class="px-2.5 py-1 rounded-lg bg-blueaccent/10 text-blueaccent border border-blueaccent/25 font-mono text-xs font-medium">
+                    NC State Wearable Challenge
+                  </span>
+<span class="px-2.5 py-1 rounded-lg bg-obsidian text-coolgray border border-borderdark font-mono text-xs">
+                    Wearable Prototype
+                  </span>
+</div>
+<div class="w-9 h-9 rounded-xl bg-obsidian border border-borderdark flex items-center justify-center text-blueaccent shrink-0">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"></path></svg>
+</div>
+</div>
+<h3 class="text-xl font-semibold text-offwhite group-hover:text-skyaccent transition mb-2.5" data-editable="true">
+                ApneCare
+              </h3>
+<p class="text-sm text-coolgray leading-relaxed mb-5" data-editable="true">
+                Engineered a wearable medical prototype featuring a pulse oximeter, jaw-stimulating electrode, and breathable silk cushioning for the NC State Wearable Device Challenge.
+              </p>
+</div>
+<div>
+<div class="flex flex-wrap gap-1.5 mb-5">
+<span class="px-2.5 py-1 rounded-md bg-obsidian text-coolgray border border-borderdark font-mono text-xs">Pulse Oximetry</span>
+<span class="px-2.5 py-1 rounded-md bg-obsidian text-coolgray border border-borderdark font-mono text-xs">Closed-Loop Actuation</span>
+<span class="px-2.5 py-1 rounded-md bg-obsidian text-coolgray border border-borderdark font-mono text-xs">Ergonomic Packaging</span>
+</div>
+<button class="w-full py-2.5 px-4 rounded-xl bg-obsidian hover:bg-skyaccent hover:text-obsidian border border-borderdark hover:border-skyaccent text-skyaccent text-xs font-semibold transition flex items-center justify-center gap-2 cursor-pointer" onclick="openProjectModal('apnecare')">
+<span>View Details</span>
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- 3. TECHNICAL SKILLS & TOOLS -->
+<section class="py-16 sm:py-24 border-t border-borderdark bg-carddark/30" id="skills">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="mb-10">
+<span class="font-mono text-xs uppercase tracking-widest text-skyaccent font-medium">Capabilities &amp; Toolchain</span>
+<h2 class="text-2xl sm:text-3xl font-bold text-offwhite mt-1">Technical Skills</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Column 1: Hardware & Electronics -->
+<div class="rounded-2xl bg-carddark border border-borderdark p-6">
+<div class="flex items-center gap-3 mb-5">
+<div class="w-9 h-9 rounded-xl bg-skyaccent/10 border border-skyaccent/25 flex items-center justify-center text-skyaccent">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"></path></svg>
+</div>
+<h3 class="font-semibold text-offwhite text-base">Hardware &amp; Electronics</h3>
+</div>
+<ul class="space-y-2.5 text-sm text-coolgray">
+<li class="flex items-start gap-2.5" data-editable="true">
+<span class="text-skyaccent font-mono mt-0.5">›</span>
+<span>Arduino / Arduino Nano 33 IoT &amp; VEX V5</span>
+</li>
+<li class="flex items-start gap-2.5" data-editable="true">
+<span class="text-skyaccent font-mono mt-0.5">›</span>
+<span>FRC Control Systems &amp; Power/CAN Wiring</span>
+</li>
+<li class="flex items-start gap-2.5" data-editable="true">
+<span class="text-skyaccent font-mono mt-0.5">›</span>
+<span>Sensor Integration (FSRs, Pulse Oximeters)</span>
+</li>
+<li class="flex items-start gap-2.5" data-editable="true">
+<span class="text-skyaccent font-mono mt-0.5">›</span>
+<span>Op-Amps, Voltage Dividers &amp; Breadboarding</span>
+</li>
+</ul>
+</div>
+<!-- Column 2: CAD & Prototyping -->
+<div class="rounded-2xl bg-carddark border border-borderdark p-6">
+<div class="flex items-center gap-3 mb-5">
+<div class="w-9 h-9 rounded-xl bg-blueaccent/10 border border-blueaccent/25 flex items-center justify-center text-blueaccent">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"></path></svg>
+</div>
+<h3 class="font-semibold text-offwhite text-base">CAD &amp; Prototyping</h3>
+</div>
+<ul class="space-y-2.5 text-sm text-coolgray">
+<li class="flex items-start gap-2.5" data-editable="true">
+<span class="text-blueaccent font-mono mt-0.5">›</span>
+<span>Onshape, Fusion 360 &amp; SolidWorks</span>
+</li>
+<li class="flex items-start gap-2.5" data-editable="true">
+<span class="text-blueaccent font-mono mt-0.5">›</span>
+<span>FDM 3D Printing (Elegoo Neptune 4 Pro)</span>
+</li>
+<li class="flex items-start gap-2.5" data-editable="true">
+<span class="text-blueaccent font-mono mt-0.5">›</span>
+<span>Slicing &amp; Print Calibration (OrcaSlicer)</span>
+</li>
+<li class="flex items-start gap-2.5" data-editable="true">
+<span class="text-blueaccent font-mono mt-0.5">›</span>
+<span>Custom Sensor &amp; Wearable Enclosures</span>
+</li>
+</ul>
+</div>
+<!-- Column 3: Software -->
+<div class="rounded-2xl bg-carddark border border-borderdark p-6">
+<div class="flex items-center gap-3 mb-5">
+<div class="w-9 h-9 rounded-xl bg-skyaccent/10 border border-skyaccent/25 flex items-center justify-center text-skyaccent">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75"></path></svg>
+</div>
+<h3 class="font-semibold text-offwhite text-base">Software</h3>
+</div>
+<ul class="space-y-2.5 text-sm text-coolgray">
+<li class="flex items-start gap-2.5" data-editable="true">
+<span class="text-skyaccent font-mono mt-0.5">›</span>
+<span>Kotlin &amp; Unit Testing (Kotest)</span>
+</li>
+<li class="flex items-start gap-2.5" data-editable="true">
+<span class="text-skyaccent font-mono mt-0.5">›</span>
+<span>Python &amp; Embedded Arduino C/C++</span>
+</li>
+<li class="flex items-start gap-2.5" data-editable="true">
+<span class="text-skyaccent font-mono mt-0.5">›</span>
+<span>Version Control (Git)</span>
+</li>
+<li class="flex items-start gap-2.5" data-editable="true">
+<span class="text-skyaccent font-mono mt-0.5">›</span>
+<span>Cloud Telemetry Deployment (Vercel)</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. EDUCATION & LEADERSHIP -->
+<section class="py-16 sm:py-24 border-t border-borderdark" id="education">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+<!-- Left Column: Education Timeline (7 cols) -->
+<div class="lg:col-span-7">
+<span class="font-mono text-xs uppercase tracking-widest text-skyaccent font-medium">Academic Background</span>
+<h2 class="text-2xl sm:text-3xl font-bold text-offwhite mt-1 mb-8">Education</h2>
+<div class="space-y-8 relative before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-px before:bg-borderdark">
+<!-- WPI (Presidential Scholar placed exclusively here) -->
+<div class="relative pl-9">
+<span class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-obsidian border-2 border-skyaccent flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-skyaccent"></span>
+</span>
+<div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+<h3 class="text-lg font-semibold text-offwhite" data-editable="true">Worcester Polytechnic Institute (WPI)</h3>
+<span class="font-mono text-xs text-skyaccent bg-skyaccent/10 border border-skyaccent/25 px-2.5 py-1 rounded-lg font-medium" data-editable="true">Class of 2030</span>
+</div>
+<p class="text-sm font-medium text-blueaccent mb-2" data-editable="true">
+                  B.S. in Robotics Engineering • WPI Presidential Scholar
+                </p>
+<p class="text-sm text-coolgray leading-relaxed mb-3" data-editable="true">
+                  Pursuing project-based robotics engineering studies spanning electromechanical design, control systems, and software program design.
+                </p>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2.5 py-1 rounded-md bg-carddark border border-borderdark text-offwhite font-mono text-xs">CS 1101 (Program Design in Kotlin)</span>
+<span class="px-2.5 py-1 rounded-md bg-carddark border border-borderdark text-offwhite font-mono text-xs">Differential Equations</span>
+<span class="px-2.5 py-1 rounded-md bg-carddark border border-borderdark text-offwhite font-mono text-xs">Multivariable Calculus</span>
+<span class="px-2.5 py-1 rounded-md bg-carddark border border-borderdark text-offwhite font-mono text-xs">Electromagnetism</span>
+<span class="px-2.5 py-1 rounded-md bg-carddark border border-borderdark text-offwhite font-mono text-xs">Intro to Robotics Engineering</span>
+</div>
+</div>
+<!-- Enloe Magnet High School -->
+<div class="relative pl-9">
+<span class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-obsidian border-2 border-gray-600 flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-gray-400"></span>
+</span>
+<div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+<h3 class="text-lg font-semibold text-offwhite" data-editable="true">Enloe Magnet High School</h3>
+<span class="font-mono text-xs text-coolgray bg-carddark border border-borderdark px-2.5 py-1 rounded-lg" data-editable="true">IB &amp; High School Diploma</span>
+</div>
+<p class="text-sm font-medium text-coolgray mb-2" data-editable="true">
+                  GPA: 4.34+ • Raleigh, NC
+                </p>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2.5 py-1 rounded-md bg-carddark border border-borderdark text-coolgray font-mono text-xs">IB Diploma</span>
+<span class="px-2.5 py-1 rounded-md bg-carddark border border-borderdark text-coolgray font-mono text-xs">AP Calculus BC (5)</span>
+<span class="px-2.5 py-1 rounded-md bg-carddark border border-borderdark text-coolgray font-mono text-xs">AP Statistics (5)</span>
+<span class="px-2.5 py-1 rounded-md bg-carddark border border-borderdark text-coolgray font-mono text-xs">AP Physics C: Mechanics</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Campus Leadership (5 cols - Friends of Chapel Hill Parks & Rec removed) -->
+<div class="lg:col-span-5">
+<span class="font-mono text-xs uppercase tracking-widest text-blueaccent font-medium">Campus Involvement</span>
+<h2 class="text-2xl sm:text-3xl font-bold text-offwhite mt-1 mb-8">Leadership</h2>
+<div class="space-y-4">
+<div class="rounded-2xl bg-carddark border border-borderdark p-5">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+<h3 class="font-semibold text-offwhite text-base" data-editable="true">WPI Rangeela</h3>
+<span class="font-mono text-xs text-skyaccent bg-skyaccent/10 border border-skyaccent/25 px-2.5 py-0.5 rounded-md">Competition Coordinator &amp; Dancer</span>
+</div>
+<p class="text-sm text-coolgray leading-relaxed" data-editable="true">
+                  Coordinating competition logistics, scheduling, and performances as a dancer on WPI's collegiate Bollywood and South Asian fusion dance team.
+                </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. CONTACT SECTION -->
+<section class="py-16 sm:py-24 border-t border-borderdark bg-carddark/30" id="contact">
+<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+<span class="font-mono text-xs uppercase tracking-widest text-skyaccent font-medium">Get In Touch</span>
+<h2 class="text-2xl sm:text-3xl font-bold text-offwhite mt-2 mb-4" data-editable="true">
+          Connect Regarding Robotics &amp; Hardware Opportunities
+        </h2>
+<p class="text-sm sm:text-base text-coolgray max-w-xl mx-auto mb-8 leading-relaxed" data-editable="true">
+          Feel free to reach out directly via email or LinkedIn to discuss robotics engineering, embedded systems projects, or internship opportunities.
+        </p>
+<div class="flex flex-wrap items-center justify-center gap-3.5">
+<a class="px-6 py-3.5 rounded-xl bg-skyaccent hover:bg-sky-300 text-obsidian font-semibold text-sm transition inline-flex items-center gap-2 shadow-sm" href="mailto:jiamathur03@gmail.com" rel="noopener noreferrer" target="_blank">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>jiamathur03@gmail.com</span>
+</a>
+<button class="px-5 py-3.5 rounded-xl bg-carddark hover:bg-gray-800 text-offwhite font-medium text-sm border border-borderdark transition inline-flex items-center gap-2 cursor-pointer" onclick="copyEmail()">
+<svg class="w-4 h-4 text-skyaccent" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Copy Email</span>
+</button>
+<a class="px-5 py-3.5 rounded-xl bg-carddark hover:bg-gray-800 text-skyaccent font-medium text-sm border border-borderdark transition inline-flex items-center gap-2" href="https://www.linkedin.com/in/jiamathur03/" rel="noopener noreferrer" target="_blank">
+<span>LinkedIn Profile</span>
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</a>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="border-t border-borderdark py-8 text-xs text-coolgray">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+<p>© 2026 Jia Mathur • Worcester Polytechnic Institute</p>
+<div class="flex items-center gap-4">
+<a class="hover:text-skyaccent transition" href="mailto:jiamathur03@gmail.com" rel="noopener noreferrer" target="_blank">jiamathur03@gmail.com</a>
+<span>•</span>
+<a class="hover:text-skyaccent transition" href="https://www.linkedin.com/in/jiamathur03/" rel="noopener noreferrer" target="_blank">linkedin.com/in/jiamathur03</a>
+</div>
+</div>
+</footer>
+<!-- Project Details Modal -->
+<div aria-labelledby="modal-title" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-obsidian/80 backdrop-blur-sm" id="project-modal" role="dialog">
+<div class="bg-carddark border border-borderdark rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+<button aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-obsidian hover:bg-gray-800 text-offwhite border border-borderdark flex items-center justify-center transition cursor-pointer" onclick="closeProjectModal()">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<div class="inline-block px-3 py-1 rounded-lg bg-skyaccent/10 text-skyaccent border border-skyaccent/25 font-mono text-xs font-medium mb-3" id="modal-badge">
+        Project Tag
+      </div>
+<h3 class="text-2xl font-bold text-offwhite mb-3" id="modal-title">Project Title</h3>
+<p class="text-sm text-coolgray leading-relaxed mb-6" id="modal-overview">Project overview description.</p>
+<div class="space-y-4 border-t border-borderdark pt-5">
+<div>
+<h4 class="font-mono text-xs uppercase tracking-wider text-skyaccent font-semibold mb-2.5">Highlights</h4>
+<ul class="space-y-2 text-sm text-offwhite" id="modal-highlights">
+<!-- Populated dynamically via JS -->
+</ul>
+</div>
+<div class="pt-2">
+<h4 class="font-mono text-xs uppercase tracking-wider text-blueaccent font-semibold mb-2.5">Tools &amp; Hardware</h4>
+<div class="flex flex-wrap gap-2" id="modal-tags">
+<!-- Populated dynamically via JS -->
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+    // Detailed specifications for each of the 4 core projects
+    const projectDetails = {
+      drone: {
+        badge: "U.S. Patent 11,965,874 B2",
+        title: "Autonomous Medical Transport Drone",
+        overview: "Co-invented an autonomous UAV equipped with an integrated onboard centrifuge to separate blood samples in transit, reducing diagnostic turnaround time for remote medical transport.",
+        highlights: [
+          "Co-inventor of U.S. Patent 11,965,874 B2 covering integrated mid-flight sample centrifugation.",
+          "Engineered mechanical mounting and balance considerations to keep flight controller operation stable during sample spinning.",
+          "Prototyped structural mounts and payload housings using parametric CAD and 3D printing."
+        ],
+        tags: ["U.S. Patent 11,965,874 B2", "Autonomous UAV", "Onboard Centrifuge", "CAD Prototyping", "3D Printing"]
+      },
+      frc: {
+        badge: "FRC Team 4561 • TerrorBytes",
+        title: "2026 FIRST NC State Championship & World Championship",
+        overview: "Led control systems and electrical integration, cross-subsystem engineering schedules, diagnostics, and match strategy as Controls Lead, Engineering Manager, and 2026 Drive Coach; won the 2026 FIRST North Carolina State Championship and competed at the 2026 FIRST World Championship in Houston.",
+        highlights: [
+          "Directed control systems and electrical wiring integration across power distribution and CAN bus communication networks as Controls Lead.",
+          "Coordinated cross-functional mechanical, controls, and software build timelines and pit readiness as Engineering Manager.",
+          "Served as 2026 Drive Coach, guiding real-time match execution and alliance strategy through the NC State Championship win and World Championship competition."
+        ],
+        tags: ["Controls Lead", "Engineering Manager", "2026 Drive Coach", "CAN Bus & Wiring", "Sensor Diagnostics", "FIRST Robotics"]
+      },
+      coffee: {
+        badge: "IoT Hardware & Web",
+        title: "Coffee Cloud",
+        overview: "Built an Arduino and force-sensitive resistor (FSR) weight-sensing system with a real-time web notification dashboard deployed on Vercel to monitor coffee dispenser levels.",
+        highlights: [
+          "Wired force-sensitive resistors (FSRs) with op-amps and voltage dividers on breadboarded circuits connected to an Arduino Nano 33 IoT.",
+          "Calibrated analog sensor readings to track remaining dispenser weight and trigger low-level status alerts.",
+          "Connected microcontroller telemetry to a live web notification dashboard deployed on Vercel."
+        ],
+        tags: ["Arduino Nano 33 IoT", "Force-Sensitive Resistors (FSRs)", "Op-Amps", "Voltage Dividers", "Vercel"]
+      },
+      apnecare: {
+        badge: "NC State Wearable Device Challenge",
+        title: "ApneCare",
+        overview: "Engineered a wearable medical prototype featuring a pulse oximeter, jaw-stimulating electrode, and silk cushioning for the NC State Wearable Device Challenge.",
+        highlights: [
+          "Integrated a pulse oximeter sensor to monitor blood oxygen saturation levels during sleep.",
+          "Paired sensor threshold detection with a targeted jaw-stimulating electrode to help restore airway muscle tone.",
+          "Housed the wearable components inside ergonomic, breathable silk cushioning designed for overnight comfort."
+        ],
+        tags: ["Pulse Oximeter", "Electrode Actuation", "Sensor Integration", "Wearable Prototyping", "Ergonomic Packaging"]
+      }
+    };
+
+    // Toast feedback helper (replaces alert())
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+      toast.classList.remove('hidden');
+      void toast.offsetWidth;
+      toast.classList.remove('translate-y-4', 'opacity-0');
+      
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 3000);
+    }
+
+    // One-click email copy using fallback textarea + execCommand
+    function copyEmail() {
+      const email = "jiamathur03@gmail.com";
+      const tempInput = document.createElement("textarea");
+      tempInput.value = email;
+      tempInput.style.position = "fixed";
+      tempInput.style.opacity = "0";
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand("copy");
+        showToast("Copied jiamathur03@gmail.com to clipboard");
+      } catch (err) {
+        showToast("Email: jiamathur03@gmail.com");
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Category Filter Tabs
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-filter');
+
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-skyaccent', 'text-obsidian', 'font-semibold', 'active');
+          b.classList.add('bg-carddark', 'text-coolgray', 'font-medium', 'border', 'border-borderdark');
+        });
+        btn.classList.remove('bg-carddark', 'text-coolgray', 'font-medium', 'border', 'border-borderdark');
+        btn.classList.add('bg-skyaccent', 'text-obsidian', 'font-semibold', 'active');
+
+        projectCards.forEach(card => {
+          const categories = card.getAttribute('data-category').split(' ');
+          if (selected === 'all' || categories.includes(selected)) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Project Modal Controls
+    function openProjectModal(key) {
+      const data = projectDetails[key];
+      if (!data) return;
+
+      document.getElementById('modal-badge').textContent = data.badge;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-overview').textContent = data.overview;
+
+      const highlightsEl = document.getElementById('modal-highlights');
+      highlightsEl.innerHTML = data.highlights
+        .map(item => `<li class="flex items-start gap-2.5"><span class="text-skyaccent font-mono mt-0.5">&bull;</span><span>${item}</span></li>`)
+        .join('');
+
+      const tagsEl = document.getElementById('modal-tags');
+      tagsEl.innerHTML = data.tags
+        .map(tag => `<span class="px-2.5 py-1 rounded-lg bg-obsidian border border-borderdark text-offwhite font-mono text-xs">${tag}</span>`)
+        .join('');
+
+      const modal = document.getElementById('project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('project-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'project-modal') closeProjectModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeProjectModal();
+    });
+
+    // Customize Copy Inline Edit Mode
+    let isEditMode = false;
+    function toggleEditMode() {
+      isEditMode = !isEditMode;
+      const body = document.body;
+      const toolbar = document.getElementById('edit-toolbar');
+      const btnLabel = document.getElementById('edit-btn-label');
+      const editables = document.querySelectorAll('[data-editable="true"]');
+
+      if (isEditMode) {
+        body.classList.add('edit-mode');
+        toolbar.classList.remove('hidden');
+        btnLabel.textContent = "Done Editing";
+        editables.forEach(el => el.setAttribute('contenteditable', 'true'));
+        showToast("Customize Copy enabled: click any highlighted text to edit");
+      } else {
+        body.classList.remove('edit-mode');
+        toolbar.classList.add('hidden');
+        btnLabel.textContent = "Customize Copy";
+        editables.forEach(el => el.removeAttribute('contenteditable'));
+        showToast("Changes saved in preview");
+      }
+    }
+
+    // Export clean HTML snapshot
+    function getCleanHTMLSnapshot() {
+      const clone = document.documentElement.cloneNode(true);
+      const cloneBody = clone.querySelector('body');
+      cloneBody.classList.remove('edit-mode');
+      clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+      const cloneToolbar = clone.querySelector('#edit-toolbar');
+      if (cloneToolbar) cloneToolbar.classList.add('hidden');
+      const cloneToast = clone.querySelector('#toast');
+      if (cloneToast) cloneToast.classList.add('hidden');
+      const cloneBtnLabel = clone.querySelector('#edit-btn-label');
+      if (cloneBtnLabel) cloneBtnLabel.textContent = "Customize Copy";
+      return "<!DOCTYPE html>\n" + clone.outerHTML;
+    }
+
+    function copyUpdatedHTML() {
+      const htmlContent = getCleanHTMLSnapshot();
+      const tempArea = document.createElement("textarea");
+      tempArea.value = htmlContent;
+      tempArea.style.position = "fixed";
+      tempArea.style.opacity = "0";
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand("copy");
+        showToast("Updated HTML copied to clipboard");
+      } catch (err) {
+        showToast("Unable to copy automatically; try Download File.");
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    function downloadUpdatedHTML() {
+      const htmlContent = getCleanHTMLSnapshot();
+      const blob = new Blob([htmlContent], { type: "text/html" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "jia-mathur-portfolio.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Downloaded jia-mathur-portfolio.html");
+    }
+  </script>
+</body></html>
