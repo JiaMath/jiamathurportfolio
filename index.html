@@ -28,20 +28,6 @@
       }
     }
   </script>
-  <style>
-    /* Editable region visual cue when Customize Copy is active */
-    body.edit-mode [data-editable="true"] {
-      outline: 1.5px dashed #1D4ED8;
-      outline-offset: 4px;
-      border-radius: 6px;
-      transition: outline-color 0.2s ease, background-color 0.2s ease;
-    }
-    body.edit-mode [data-editable="true"]:hover,
-    body.edit-mode [data-editable="true"]:focus {
-      outline: 2px solid #15803D;
-      background-color: rgba(29, 78, 216, 0.04);
-    }
-  </style>
 </head>
 <body class="bg-white text-slate-900 font-sans antialiased selection:bg-blue-100 selection:text-cobalt min-h-screen flex flex-col">
 
@@ -50,22 +36,6 @@
     <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg border border-slate-700 flex items-center gap-2.5 text-sm font-medium">
       <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
       <span id="toast-message">Copied to clipboard</span>
-    </div>
-  </div>
-
-  <!-- Edit Mode Floating Action Bar (Visible only when Customize Copy is active) -->
-  <div id="edit-toolbar" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 hidden bg-white/95 backdrop-blur-md border border-slate-300 px-4 py-3 rounded-xl shadow-xl flex flex-wrap items-center justify-center gap-3 w-[92%] max-w-2xl">
-    <div class="flex items-center gap-2 text-cobalt text-xs sm:text-sm font-semibold">
-      <span class="w-2 h-2 rounded-full bg-cobalt"></span>
-      <span>Customize Copy Active: Click any text to edit</span>
-    </div>
-    <div class="flex items-center gap-2 ml-auto">
-      <button onclick="copyUpdatedHTML()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold border border-slate-300 transition cursor-pointer">
-        Copy HTML
-      </button>
-      <button onclick="downloadUpdatedHTML()" class="px-3 py-1.5 rounded-lg bg-cobalt hover:bg-blue-800 text-white text-xs font-semibold transition cursor-pointer">
-        Download
-      </button>
     </div>
   </div>
 
@@ -84,18 +54,14 @@
       <nav class="hidden md:flex items-center gap-7 text-sm text-slate-600">
         <a href="#projects" class="hover:text-cobalt transition font-medium">Projects</a>
         <a href="#skills" class="hover:text-cobalt transition font-medium">Skills</a>
-        <a href="#education" class="hover:text-cobalt transition font-medium">Education &amp; Leadership</a>
-        <a href="#contact" class="hover:text-cobalt transition font-medium">Contact</a>
+        <a href="#education" class="hover:text-cobalt transition font-medium">Education</a>
+        <a href="#leadership" class="hover:text-cobalt transition font-medium">Leadership</a>
       </nav>
 
-      <!-- Right Actions -->
-      <div class="flex items-center gap-2.5">
-        <button id="edit-toggle-btn" onclick="toggleEditMode()" class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 transition cursor-pointer">
-          <span id="edit-btn-label">Customize Copy</span>
-        </button>
-        <a href="https://www.linkedin.com/in/jiamathur03/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-cobalt hover:bg-blue-800 text-white transition inline-flex items-center gap-1.5">
-          <span>LinkedIn</span>
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+      <!-- Right Action -->
+      <div class="flex items-center">
+        <a href="#contact" class="px-4 py-2 rounded-lg text-xs font-semibold bg-cobalt hover:bg-blue-800 text-white transition">
+          Get in Touch
         </a>
       </div>
     </div>
@@ -106,58 +72,58 @@
     <section class="pt-14 pb-16 sm:pt-20 sm:pb-20 bg-white">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
-          <!-- Eyebrow -->
-          <p data-editable="true" class="font-mono text-xs uppercase tracking-widest text-emerald font-semibold mb-3">
-            Robotics Engineering &bull; Class of 2030
-          </p>
-
           <!-- Name -->
-          <h1 data-editable="true" class="text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 mb-4">
+          <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 mb-4">
             Jia Mathur
           </h1>
 
-          <!-- Headline -->
-          <p data-editable="true" class="text-lg sm:text-xl font-semibold text-cobalt mb-5 leading-snug">
-            B.S. Robotics Engineering Student at Worcester Polytechnic Institute | Embedded Systems, Controls &amp; Electromechanical Prototyping
+          <!-- Subtitle -->
+          <p class="text-lg sm:text-xl font-semibold text-cobalt mb-5 leading-snug">
+            Robotics Engineering Student &bull; Controls &amp; Embedded Systems &bull; CAD &amp; Prototyping
           </p>
 
           <!-- Personal First-Person Bio Summary -->
-          <p data-editable="true" class="text-base sm:text-lg text-slate-700 leading-relaxed mb-8 max-w-2xl">
-            I am a first-year Robotics Engineering student at Worcester Polytechnic Institute with hands-on experience in embedded hardware, sensor integration, control architectures, and CAD-to-prototype engineering. My background includes co-inventing a patented autonomous medical transport drone (U.S. Patent 11,965,874 B2), leading controls and engineering integration for FIRST Robotics Competition (FRC) Team 4561, and building IoT and wearable prototypes.
+          <p class="text-base sm:text-lg text-slate-700 leading-relaxed mb-8 max-w-2xl">
+            I am a first-year Robotics Engineering student at Worcester Polytechnic Institute (WPI) with a focus on embedded systems, control architecture, and mechanical prototyping. My experience includes co-inventing a patented autonomous medical transport drone (U.S. Patent 11,965,874 B2), leading controls and engineering integration for FIRST Robotics Competition (FRC) Team 4561, and building IoT and wearable hardware prototypes.
           </p>
 
           <!-- Action Buttons Row -->
           <div class="flex flex-wrap items-center gap-3">
-            <a href="#projects" class="px-5 py-3 rounded-xl bg-cobalt hover:bg-blue-800 text-white font-semibold text-sm transition">
-              View Projects
+            <a href="mailto:jiamathur03@gmail.com" class="px-5 py-3 rounded-xl bg-cobalt hover:bg-blue-800 text-white font-semibold text-sm transition inline-flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
+              <span>Email Me (jiamathur03@gmail.com)</span>
+            </a>
+            <a href="https://www.linkedin.com/in/jiamathur03/" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-white hover:bg-slate-50 text-emerald font-semibold text-sm border border-slate-300 transition inline-flex items-center gap-2">
+              <span>LinkedIn (linkedin.com/in/jiamathur03)</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
             </a>
             <button onclick="copyEmail()" class="px-4 py-3 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-900 font-medium text-sm border border-slate-300 transition inline-flex items-center gap-2 cursor-pointer" title="Click to copy email">
-              <svg class="w-4 h-4 text-cobalt" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-              <span>Copy Email (jiamathur03@gmail.com)</span>
+              <span>Copy Email</span>
             </button>
-            <a href="https://www.linkedin.com/in/jiamathur03/" target="_blank" rel="noopener noreferrer" class="px-4 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-medium text-sm border border-slate-300 transition inline-flex items-center gap-2">
-              <span>LinkedIn</span>
-              <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
-            </a>
           </div>
         </div>
 
-        <!-- 3-Column Highlight Strip -->
-        <div class="mt-14 pt-8 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-6">
-          <div>
+        <!-- 4-Card Highlight Strip -->
+        <div class="mt-14 pt-8 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-surface border border-slate-200 rounded-xl p-4">
             <div class="font-mono text-xs uppercase tracking-wider text-slate-500 mb-1">Issued Patent</div>
-            <div data-editable="true" class="text-base font-bold text-cobalt">U.S. Patent 11,965,874 B2</div>
-            <div data-editable="true" class="text-sm text-slate-600 mt-0.5">Autonomous Medical Transport Drone</div>
+            <div class="text-sm font-bold text-cobalt">U.S. Patent 11,965,874 B2</div>
+            <div class="text-xs text-slate-600 mt-1">Autonomous Medical Transport Drone</div>
           </div>
-          <div>
+          <div class="bg-surface border border-slate-200 rounded-xl p-4">
             <div class="font-mono text-xs uppercase tracking-wider text-slate-500 mb-1">2026 State Champions</div>
-            <div data-editable="true" class="text-base font-bold text-emerald">FIRST Robotics Competition (FRC) Team 4561</div>
-            <div data-editable="true" class="text-sm text-slate-600 mt-0.5">Controls Lead, Engineering Manager &amp; 2026 Drive Coach</div>
+            <div class="text-sm font-bold text-emerald">FIRST Robotics Competition (FRC) Team 4561</div>
+            <div class="text-xs text-slate-600 mt-1">Controls Lead, Eng. Manager &amp; Drive Coach</div>
           </div>
-          <div>
-            <div class="font-mono text-xs uppercase tracking-wider text-slate-500 mb-1">Core Focus</div>
-            <div data-editable="true" class="text-base font-bold text-slate-900">Hardware &amp; Embedded Prototyping</div>
-            <div data-editable="true" class="text-sm text-slate-600 mt-0.5">Sensors, Control Systems, CAD &amp; 3D Printing</div>
+          <div class="bg-surface border border-slate-200 rounded-xl p-4">
+            <div class="font-mono text-xs uppercase tracking-wider text-slate-500 mb-1">WPI Class of 2030</div>
+            <div class="text-sm font-bold text-cobalt">B.S. Robotics Engineering</div>
+            <div class="text-xs text-slate-600 mt-1">Worcester Polytechnic Institute</div>
+          </div>
+          <div class="bg-surface border border-slate-200 rounded-xl p-4">
+            <div class="font-mono text-xs uppercase tracking-wider text-slate-500 mb-1">Multi-CAD &amp; Prototyping</div>
+            <div class="text-sm font-bold text-emerald">Onshape / Fusion 360 / SolidWorks</div>
+            <div class="text-xs text-slate-600 mt-1">FDM 3D Printing &amp; Hardware Integration</div>
           </div>
         </div>
       </div>
@@ -186,24 +152,24 @@
                 </span>
               </div>
 
-              <h3 data-editable="true" class="text-xl font-bold text-slate-900 mb-3">
+              <h3 class="text-xl font-bold text-slate-900 mb-3">
                 Autonomous Medical Transport Drone
               </h3>
 
-              <p data-editable="true" class="text-sm text-slate-700 leading-relaxed mb-4">
+              <p class="text-sm text-slate-700 leading-relaxed mb-4">
                 Co-invented an autonomous UAV equipped with an integrated onboard centrifuge to separate blood samples in transit, reducing diagnostic turnaround time for remote medical transport.
               </p>
 
               <ul class="space-y-2 text-sm text-slate-700 border-t border-slate-100 pt-4">
-                <li data-editable="true" class="flex items-start gap-2.5">
+                <li class="flex items-start gap-2.5">
                   <span class="text-cobalt font-bold mt-0.5">&bull;</span>
                   <span>Awarded U.S. Patent 11,965,874 B2 for mid-flight sample centrifugation aboard an autonomous UAV.</span>
                 </li>
-                <li data-editable="true" class="flex items-start gap-2.5">
+                <li class="flex items-start gap-2.5">
                   <span class="text-cobalt font-bold mt-0.5">&bull;</span>
                   <span>Designed mechanical mounting and vibration isolation to maintain stable flight attitude while spinning samples.</span>
                 </li>
-                <li data-editable="true" class="flex items-start gap-2.5">
+                <li class="flex items-start gap-2.5">
                   <span class="text-cobalt font-bold mt-0.5">&bull;</span>
                   <span>Prototyped structural brackets and payload housings using parametric CAD and 3D printing.</span>
                 </li>
@@ -226,24 +192,24 @@
                 </span>
               </div>
 
-              <h3 data-editable="true" class="text-xl font-bold text-slate-900 mb-3">
+              <h3 class="text-xl font-bold text-slate-900 mb-3">
                 FIRST Robotics Competition (FRC) Team 4561 (TerrorBytes)
               </h3>
 
-              <p data-editable="true" class="text-sm text-slate-700 leading-relaxed mb-4">
+              <p class="text-sm text-slate-700 leading-relaxed mb-4">
                 Led control systems and electrical integration, cross-subsystem engineering schedules, and match strategy; won the 2026 FIRST North Carolina State Championship and competed at the 2026 FIRST World Championship in Houston.
               </p>
 
               <ul class="space-y-2 text-sm text-slate-700 border-t border-slate-100 pt-4">
-                <li data-editable="true" class="flex items-start gap-2.5">
+                <li class="flex items-start gap-2.5">
                   <span class="text-emerald font-bold mt-0.5">&bull;</span>
                   <span>Directed power distribution, CAN bus routing, and sensor wiring integration across robot subsystems as Controls Lead.</span>
                 </li>
-                <li data-editable="true" class="flex items-start gap-2.5">
+                <li class="flex items-start gap-2.5">
                   <span class="text-emerald font-bold mt-0.5">&bull;</span>
                   <span>Coordinated mechanical, controls, and software build timelines and competition pit readiness as Engineering Manager.</span>
                 </li>
-                <li data-editable="true" class="flex items-start gap-2.5">
+                <li class="flex items-start gap-2.5">
                   <span class="text-emerald font-bold mt-0.5">&bull;</span>
                   <span>Served as 2026 Drive Coach, guiding real-time match execution and alliance strategy to a State Championship title.</span>
                 </li>
@@ -263,24 +229,24 @@
                 </span>
               </div>
 
-              <h3 data-editable="true" class="text-xl font-bold text-slate-900 mb-3">
+              <h3 class="text-xl font-bold text-slate-900 mb-3">
                 Coffee Cloud
               </h3>
 
-              <p data-editable="true" class="text-sm text-slate-700 leading-relaxed mb-4">
+              <p class="text-sm text-slate-700 leading-relaxed mb-4">
                 Built an Arduino and force-sensitive resistor (FSR) weight-sensing system with a real-time web notification dashboard deployed on Vercel to monitor coffee dispenser levels.
               </p>
 
               <ul class="space-y-2 text-sm text-slate-700 border-t border-slate-100 pt-4">
-                <li data-editable="true" class="flex items-start gap-2.5">
+                <li class="flex items-start gap-2.5">
                   <span class="text-cobalt font-bold mt-0.5">&bull;</span>
                   <span>Built breadboarded signal-conditioning circuits using force-sensitive resistors (FSRs), op-amps, and voltage dividers.</span>
                 </li>
-                <li data-editable="true" class="flex items-start gap-2.5">
+                <li class="flex items-start gap-2.5">
                   <span class="text-cobalt font-bold mt-0.5">&bull;</span>
                   <span>Programmed an Arduino Nano 33 IoT to calibrate dispenser load readings and stream live status updates.</span>
                 </li>
-                <li data-editable="true" class="flex items-start gap-2.5">
+                <li class="flex items-start gap-2.5">
                   <span class="text-cobalt font-bold mt-0.5">&bull;</span>
                   <span>Connected microcontroller telemetry to a live notification dashboard deployed on Vercel.</span>
                 </li>
@@ -300,24 +266,24 @@
                 </span>
               </div>
 
-              <h3 data-editable="true" class="text-xl font-bold text-slate-900 mb-3">
+              <h3 class="text-xl font-bold text-slate-900 mb-3">
                 ApneCare
               </h3>
 
-              <p data-editable="true" class="text-sm text-slate-700 leading-relaxed mb-4">
+              <p class="text-sm text-slate-700 leading-relaxed mb-4">
                 Engineered a wearable medical prototype featuring a pulse oximeter, jaw-stimulating electrode, and breathable silk cushioning for the NC State Wearable Device Challenge.
               </p>
 
               <ul class="space-y-2 text-sm text-slate-700 border-t border-slate-100 pt-4">
-                <li data-editable="true" class="flex items-start gap-2.5">
+                <li class="flex items-start gap-2.5">
                   <span class="text-emerald font-bold mt-0.5">&bull;</span>
                   <span>Integrated a pulse oximeter sensor to continuously track blood oxygen saturation levels during sleep.</span>
                 </li>
-                <li data-editable="true" class="flex items-start gap-2.5">
+                <li class="flex items-start gap-2.5">
                   <span class="text-emerald font-bold mt-0.5">&bull;</span>
                   <span>Paired oxygen threshold detection with a targeted jaw-stimulating electrode to help restore airway muscle tone.</span>
                 </li>
-                <li data-editable="true" class="flex items-start gap-2.5">
+                <li class="flex items-start gap-2.5">
                   <span class="text-emerald font-bold mt-0.5">&bull;</span>
                   <span>Housed electronics inside breathable silk cushioning designed for ergonomic overnight comfort.</span>
                 </li>
@@ -344,19 +310,19 @@
               Hardware &amp; Electronics
             </h3>
             <ul class="space-y-2.5 text-sm text-slate-700">
-              <li data-editable="true" class="flex items-start gap-2.5">
+              <li class="flex items-start gap-2.5">
                 <span class="text-cobalt font-bold">&bull;</span>
                 <span>Arduino, Arduino Nano 33 IoT &amp; VEX V5</span>
               </li>
-              <li data-editable="true" class="flex items-start gap-2.5">
+              <li class="flex items-start gap-2.5">
                 <span class="text-cobalt font-bold">&bull;</span>
                 <span>FIRST Robotics Competition (FRC) Control Systems &amp; CAN/Power Wiring</span>
               </li>
-              <li data-editable="true" class="flex items-start gap-2.5">
+              <li class="flex items-start gap-2.5">
                 <span class="text-cobalt font-bold">&bull;</span>
                 <span>Sensor Integration (FSRs, Pulse Oximeters)</span>
               </li>
-              <li data-editable="true" class="flex items-start gap-2.5">
+              <li class="flex items-start gap-2.5">
                 <span class="text-cobalt font-bold">&bull;</span>
                 <span>Op-Amps, Voltage Dividers &amp; Breadboarding</span>
               </li>
@@ -369,19 +335,19 @@
               CAD &amp; Rapid Prototyping
             </h3>
             <ul class="space-y-2.5 text-sm text-slate-700">
-              <li data-editable="true" class="flex items-start gap-2.5">
+              <li class="flex items-start gap-2.5">
                 <span class="text-emerald font-bold">&bull;</span>
                 <span>Onshape, Fusion 360 &amp; SolidWorks</span>
               </li>
-              <li data-editable="true" class="flex items-start gap-2.5">
+              <li class="flex items-start gap-2.5">
                 <span class="text-emerald font-bold">&bull;</span>
                 <span>FDM 3D Printing (Elegoo Neptune 4 Pro)</span>
               </li>
-              <li data-editable="true" class="flex items-start gap-2.5">
+              <li class="flex items-start gap-2.5">
                 <span class="text-emerald font-bold">&bull;</span>
                 <span>Slicing &amp; Calibration (OrcaSlicer)</span>
               </li>
-              <li data-editable="true" class="flex items-start gap-2.5">
+              <li class="flex items-start gap-2.5">
                 <span class="text-emerald font-bold">&bull;</span>
                 <span>Custom Sensor &amp; Wearable Enclosures</span>
               </li>
@@ -394,19 +360,19 @@
               Software
             </h3>
             <ul class="space-y-2.5 text-sm text-slate-700">
-              <li data-editable="true" class="flex items-start gap-2.5">
+              <li class="flex items-start gap-2.5">
                 <span class="text-cobalt font-bold">&bull;</span>
                 <span>Kotlin &amp; Unit Testing (Kotest)</span>
               </li>
-              <li data-editable="true" class="flex items-start gap-2.5">
+              <li class="flex items-start gap-2.5">
                 <span class="text-cobalt font-bold">&bull;</span>
                 <span>Python &amp; Embedded Arduino C/C++</span>
               </li>
-              <li data-editable="true" class="flex items-start gap-2.5">
+              <li class="flex items-start gap-2.5">
                 <span class="text-cobalt font-bold">&bull;</span>
                 <span>Version Control (Git)</span>
               </li>
-              <li data-editable="true" class="flex items-start gap-2.5">
+              <li class="flex items-start gap-2.5">
                 <span class="text-cobalt font-bold">&bull;</span>
                 <span>Telemetry Dashboard Deployment (Vercel)</span>
               </li>
@@ -430,13 +396,13 @@
               <!-- WPI -->
               <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                  <h3 data-editable="true" class="text-lg font-bold text-slate-900">Worcester Polytechnic Institute (WPI)</h3>
-                  <span data-editable="true" class="font-mono text-xs text-cobalt bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-md font-semibold">Class of 2030</span>
+                  <h3 class="text-lg font-bold text-slate-900">Worcester Polytechnic Institute (WPI)</h3>
+                  <span class="font-mono text-xs text-cobalt bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-md font-semibold">Class of 2030</span>
                 </div>
-                <p data-editable="true" class="text-sm font-semibold text-emerald mb-2">
+                <p class="text-sm font-semibold text-emerald mb-2">
                   B.S. in Robotics Engineering &bull; WPI Presidential Scholar
                 </p>
-                <p data-editable="true" class="text-sm text-slate-700 leading-relaxed">
+                <p class="text-sm text-slate-700 leading-relaxed">
                   Pursuing project-based robotics engineering studies spanning electromechanical design, control systems, and software program design.
                 </p>
               </div>
@@ -444,29 +410,29 @@
               <!-- Enloe Magnet High School -->
               <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                  <h3 data-editable="true" class="text-lg font-bold text-slate-900">Enloe Magnet High School</h3>
-                  <span data-editable="true" class="font-mono text-xs text-slate-700 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-md font-medium">Raleigh, NC</span>
+                  <h3 class="text-lg font-bold text-slate-900">Enloe Magnet High School</h3>
+                  <span class="font-mono text-xs text-slate-700 bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-md font-medium">Raleigh, NC</span>
                 </div>
-                <p data-editable="true" class="text-sm font-semibold text-slate-700">
+                <p class="text-sm font-semibold text-slate-700">
                   IB Diploma Graduate &bull; GPA &gt; 4.34
                 </p>
               </div>
             </div>
           </div>
 
-          <!-- Right Column: Leadership (5 cols) -->
-          <div class="lg:col-span-5">
+          <!-- Right Column: Leadership & Activities (5 cols) -->
+          <div id="leadership" class="lg:col-span-5">
             <span class="font-mono text-xs uppercase tracking-widest text-emerald font-semibold">Campus &amp; Team Roles</span>
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1 mb-6">Leadership</h2>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1 mb-6">Leadership &amp; Activities</h2>
 
             <div class="space-y-6">
               <!-- WPI Rangeela -->
               <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                  <h3 data-editable="true" class="text-base font-bold text-slate-900">WPI Rangeela</h3>
+                  <h3 class="text-base font-bold text-slate-900">WPI Rangeela</h3>
                   <span class="font-mono text-xs text-cobalt bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-md font-semibold">Competition Coordinator &amp; Dancer</span>
                 </div>
-                <p data-editable="true" class="text-sm text-slate-700 leading-relaxed">
+                <p class="text-sm text-slate-700 leading-relaxed">
                   Coordinating competition logistics, scheduling, and performances as a dancer on WPI's collegiate Bollywood and South Asian fusion dance team.
                 </p>
               </div>
@@ -474,10 +440,10 @@
               <!-- FIRST Robotics Competition (FRC) Team 4561 -->
               <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                  <h3 data-editable="true" class="text-base font-bold text-slate-900">FIRST Robotics Competition (FRC) Team 4561</h3>
+                  <h3 class="text-base font-bold text-slate-900">FIRST Robotics Competition (FRC) Team 4561</h3>
                   <span class="font-mono text-xs text-emerald bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-md font-semibold">Controls Lead &amp; Eng. Manager</span>
                 </div>
-                <p data-editable="true" class="text-sm text-slate-700 leading-relaxed">
+                <p class="text-sm text-slate-700 leading-relaxed">
                   Managed electrical and controls architecture, subsystem integration timelines, and served as 2026 Drive Coach through the NC State Championship and World Championship.
                 </p>
               </div>
@@ -492,10 +458,10 @@
     <section id="contact" class="py-16 sm:py-20 border-t border-slate-200 bg-white">
       <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <span class="font-mono text-xs uppercase tracking-widest text-cobalt font-semibold">Contact</span>
-        <h2 data-editable="true" class="text-2xl sm:text-3xl font-bold text-slate-900 mt-2 mb-4">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-2 mb-4">
           Connect Regarding Robotics &amp; Hardware Opportunities
         </h2>
-        <p data-editable="true" class="text-sm sm:text-base text-slate-700 max-w-xl mx-auto mb-8 leading-relaxed">
+        <p class="text-sm sm:text-base text-slate-700 max-w-xl mx-auto mb-8 leading-relaxed">
           Feel free to reach out directly via email or LinkedIn to discuss robotics engineering, embedded systems projects, or internship opportunities.
         </p>
 
@@ -519,11 +485,11 @@
   <!-- Footer -->
   <footer class="border-t border-slate-200 bg-surface py-8 text-xs text-slate-600">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p class="font-medium text-slate-700">&copy; 2026 Jia Mathur &bull; Worcester Polytechnic Institute</p>
+      <p class="font-medium text-slate-700">&copy; 2026 Jia Mathur &bull; Worcester, MA &bull; Raleigh, NC</p>
       <div class="flex items-center gap-4">
-        <a href="mailto:jiamathur03@gmail.com" class="hover:text-cobalt transition font-medium">jiamathur03@gmail.com</a>
+        <a href="https://www.linkedin.com/in/jiamathur03/" target="_blank" rel="noopener noreferrer" class="hover:text-cobalt transition font-medium">LinkedIn</a>
         <span>&bull;</span>
-        <a href="https://www.linkedin.com/in/jiamathur03/" target="_blank" rel="noopener noreferrer" class="hover:text-cobalt transition font-medium">linkedin.com/in/jiamathur03</a>
+        <a href="mailto:jiamathur03@gmail.com" class="hover:text-cobalt transition font-medium">Email</a>
       </div>
     </div>
   </footer>
@@ -562,76 +528,6 @@
         showToast("Email: jiamathur03@gmail.com");
       }
       document.body.removeChild(tempInput);
-    }
-
-    // Customize Copy inline edit mode toggle
-    let isEditMode = false;
-    function toggleEditMode() {
-      isEditMode = !isEditMode;
-      const body = document.body;
-      const toolbar = document.getElementById('edit-toolbar');
-      const btnLabel = document.getElementById('edit-btn-label');
-      const editables = document.querySelectorAll('[data-editable="true"]');
-
-      if (isEditMode) {
-        body.classList.add('edit-mode');
-        toolbar.classList.remove('hidden');
-        btnLabel.textContent = "Done Editing";
-        editables.forEach(el => el.setAttribute('contenteditable', 'true'));
-        showToast("Customize Copy enabled: click any highlighted text to edit");
-      } else {
-        body.classList.remove('edit-mode');
-        toolbar.classList.add('hidden');
-        btnLabel.textContent = "Customize Copy";
-        editables.forEach(el => el.removeAttribute('contenteditable'));
-        showToast("Changes saved in preview");
-      }
-    }
-
-    // Generate clean HTML snapshot without editor artifacts
-    function getCleanHTMLSnapshot() {
-      const clone = document.documentElement.cloneNode(true);
-      const cloneBody = clone.querySelector('body');
-      cloneBody.classList.remove('edit-mode');
-      clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
-      const cloneToolbar = clone.querySelector('#edit-toolbar');
-      if (cloneToolbar) cloneToolbar.classList.add('hidden');
-      const cloneToast = clone.querySelector('#toast');
-      if (cloneToast) cloneToast.classList.add('hidden');
-      const cloneBtnLabel = clone.querySelector('#edit-btn-label');
-      if (cloneBtnLabel) cloneBtnLabel.textContent = "Customize Copy";
-      return "<!DOCTYPE html>\n" + clone.outerHTML;
-    }
-
-    function copyUpdatedHTML() {
-      const htmlContent = getCleanHTMLSnapshot();
-      const tempArea = document.createElement("textarea");
-      tempArea.value = htmlContent;
-      tempArea.style.position = "fixed";
-      tempArea.style.opacity = "0";
-      document.body.appendChild(tempArea);
-      tempArea.select();
-      try {
-        document.execCommand("copy");
-        showToast("Updated HTML copied to clipboard");
-      } catch (err) {
-        showToast("Unable to copy automatically; try Download.");
-      }
-      document.body.removeChild(tempArea);
-    }
-
-    function downloadUpdatedHTML() {
-      const htmlContent = getCleanHTMLSnapshot();
-      const blob = new Blob([htmlContent], { type: "text/html" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "jia-mathur-portfolio.html";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast("Downloaded jia-mathur-portfolio.html");
     }
   </script>
 </body>
